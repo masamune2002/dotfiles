@@ -16,3 +16,8 @@ style = "Bold"
 
 [env]
 term = "xterm-256color"
+
+[mouse]
+bindings = [
+  { mouse = "Right", action = "Copy" },
+]
