@@ -10,6 +10,8 @@ local options = {
       "--column",
       "--smart-case",
     },
+    hidden = true,
+    no_ignore = true,
     prompt_prefix = "   ",
     selection_caret = "  ",
     entry_prefix = "  ",
@@ -48,7 +50,12 @@ local options = {
       n = { ["q"] = require("telescope.actions").close },
     },
   },
-
+  pickers = {
+    find_files = {
+      hidden = true,
+      no_ignore = true
+    }
+  },
   extensions_list = { "themes", "terms" },
   extensions = {
     fzf = {
@@ -60,4 +67,4 @@ local options = {
   },
 }
 
-return options
+require('telescope').setup(options)

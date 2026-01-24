@@ -20,6 +20,12 @@ alias br='git branch'
 alias r='git rebase develop'
 alias ri='git rebase develop -i'
 
+#Neovim
+alias n='nvim'
+alias nh='nvim .'
+alias ndf='nvim ~/Code/dotfiles/'
+alias nfp='nvim ~/Code/dotfiles/fish/config.fish'
+
 #PostgreSQL
 alias pgstart='pg_ctl -D /usr/local/var/postgres -l /usr/local/var/postgres/server.log start'
 alias pgstop='pg_ctl -D /usr/local/var/postgres stop -s -m fast'
