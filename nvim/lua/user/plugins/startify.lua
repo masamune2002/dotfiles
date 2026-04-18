@@ -1,6 +1,6 @@
 -- Define a Lua version of the s:list_commits function
 local function list_commits()
-  local git_base = 'git -C ~/Code/Twist_and_Stack'
+  local git_base = 'git -C ~/Code/flow'
   local output = vim.fn.systemlist(git_base .. ' log --oneline | head -n10')
   local git_cmd = 'G' .. git_base:sub(2) -- Mimics 'G' . git[1:] from Vimscript
 
@@ -21,18 +21,18 @@ local function list_commits()
 end
 
 vim.g.startify_lists = {
-  { type = 'sessions',  header = { '   Sessions' } },
-  { type = 'bookmarks', header = { '   Bookmarks' } },
   { type = 'files',     header = { '   Last Opened' } },
-  { type = list_commits, header = { '   Twist and Stack' } },
+  { type = 'bookmarks', header = { '   Bookmarks' } },
+  { type = 'sessions',  header = { '   Sessions' } },
   { type = 'dir',       header = { '   In this directory... ' .. vim.fn.getcwd() } },
   { type = 'commands',  header = { '   Commands' } },
+  { type = list_commits, header = { '   Flow' } },
 }
 
 vim.g.startify_bookmarks = {
   { w = '~/Code/dotfiles/nvim' },
   { e = '~/Code/dotfiles/fish' },
-  { r = '~/Code/Twist_and_Stack' },
+  { r = '~/Code/flow' },
   { t = '~/Documents/Notes' }
 }
 

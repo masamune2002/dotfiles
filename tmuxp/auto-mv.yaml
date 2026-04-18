@@ -1,0 +1,19 @@
+session_name: Auto MV
+start_directory: ~/Code/auto-mv
+
+windows:
+  - window_name: work
+    layout: main-vertical
+    options:
+      main-pane-width: 50%
+    panes:
+      - shell_command:
+          - cd ~/Code/auto-mv
+          - ~/Code/llm/claude-docker.sh
+        focus: true
+      - shell_command:
+          - cd ~/Documents/Notes/Projects/Software/AutoMv/To Do.md
+          - nvim .
+      - shell_command:
+          - cd ~/Code/auto-mv
+

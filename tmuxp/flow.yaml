@@ -1,0 +1,37 @@
+session_name: spike
+start_directory: ~/Code/spike/flow
+
+windows:
+  - window_name: work
+    layout: main-vertical
+    options:
+      main-pane-width: 50%
+    panes:
+      - shell_command:
+          - cd ~/Code/spike/flow
+          - ~/Code/llm/claude-docker.sh
+        focus: true
+      - shell_command:
+          - cd ~/Documents/Notes/Work/Spike\ Electric/Tasks
+          - nvim .
+      - shell_command:
+          - cd ~/Code/spike/flow
+
+  - window_name: logs
+    start_directory: ~/Code/spike/flow
+    layout: main-vertical
+    options:
+      main-pane-width: 60%
+    shell_command_before:
+      - set -x COMPOSE_PROJECT ~/Code/spike/flow
+    panes:
+      - shell_command:
+          - docker compose logs -f --tail=200 api
+      - shell_command:
+          - docker compose logs -f --tail=200 db
+      - shell_command:
+          - docker compose logs -f --tail=200 frontend
+      - shell_command:
+          - docker compose logs -f --tail=200 realtime
+      - shell_command:
+          - docker compose logs -f --tail=200 migrations

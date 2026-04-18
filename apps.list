@@ -1,18 +1,18 @@
+fish
+rust
 tmux
-cargo
+tmuxp
 cmake
-freetype-devel
-fontconfig-devel
-libxcb-devel
-libxkbcommon-devel
-xcb-util-devel
+freetype
+fontconfig
+libxcb
+libxkbcommon
+xcb-util
 neovim
 python3
-python3-pip
 git
 fzf
 docker
-aws
 postgresql
-powerline-fonts
+bat
 

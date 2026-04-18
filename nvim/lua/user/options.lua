@@ -6,7 +6,7 @@ vim.g.sonic_pi_eval = ''
 vim.g.sonic_pi_stop = 'stop'
 
 vim.opt.showmatch = true                   -- show matching
-vim.opt.mouse = 'v'                        -- middle-click paste with
+vim.opt.mouse = 'a'                        -- mouse always active
 vim.opt.hlsearch = true                    -- highlight search
 vim.opt.ignorecase = true                  -- ignore case in search patterns
 vim.opt.incsearch = true                   -- incremental search

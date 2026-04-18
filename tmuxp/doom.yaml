@@ -1,0 +1,19 @@
+session_name: Typing of the DOOMed
+start_directory: ~/Code/typing-of-the-doomed
+
+windows:
+  - window_name: work
+    layout: main-vertical
+    options:
+      main-pane-width: 50%
+    panes:
+      - shell_command:
+          - cd ~/Code/typing-of-the-doomed
+          - ~/Code/llm/claude-docker.sh
+        focus: true
+      - shell_command:
+          - cd ~/Documents/Notes/Projects/Games/Typing\ of\ the\ DOOMed
+          - nvim To\ Do.md
+      - shell_command:
+          - cd ~/Code/typing-of-the-doomed
+

@@ -1,0 +1,19 @@
+session_name: dotfiles
+start_directory: ~/Code/dotfiles
+
+windows:
+  - window_name: work
+    layout: main-vertical
+    options:
+      main-pane-width: 50%
+    panes:
+      - shell_command:
+          - cd ~/Code/dotfiles
+          - ~/Code/llm/opencode-docker.sh
+        focus: true
+      - shell_command:
+          - cd ~/Documents/Notes/Projects/Software/dotfiles
+          - nvim To\ Do.md
+      - shell_command:
+          - cd ~/Code/dotfiles
+
