@@ -71,6 +71,49 @@ return packer.startup(function(use)
     'nvim-telescope/telescope-media-files.nvim'
   }
 
+  use {
+    'nvim-treesitter/nvim-treesitter',
+    run = function()
+      require('nvim-treesitter.install').update({ with_sync = true })()
+    end,
+  }
+
+  use({
+    'MeanderingProgrammer/render-markdown.nvim',
+    after = { 'nvim-treesitter' },
+    requires = { 'nvim-mini/mini.nvim', opt = true },            -- if you use the mini.nvim suite
+    -- requires = { 'nvim-mini/mini.icons', opt = true },        -- if you use standalone mini plugins
+    -- requires = { 'nvim-tree/nvim-web-devicons', opt = true }, -- if you prefer nvim-web-devicons
+    config = function()
+        require('render-markdown').setup(
+          {
+            completions = {
+              lsp = {
+                enabled = true
+              }
+            },
+            win_options = {
+              conceallevel = {
+                rendered = 2
+              }
+            },
+            bullet = {
+              right_pad = 1
+            },
+            checkbox = {
+              right_pad = 5
+            },
+          }
+        )
+    end,
+  })
+
+  use({
+    'gaoDean/autolist.nvim',
+    ft = { 'markdown', 'text', 'tex', 'plaintex', 'norg' },
+  })
+
+
   use ({
     'https://git.sr.ht/~whynothugo/lsp_lines.nvim',
     config = function()

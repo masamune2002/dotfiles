@@ -1,0 +1,29 @@
+session_name: Example Project
+start_directory: ~/Code/example-project/
+
+windows:
+  - window_name: work
+    layout: main-vertical
+    options:
+      main-pane-width: 50%
+    panes:
+      - shell_command:
+          - cd ~/Code/example-project/
+          - ~/Code/llm/claude-docker.sh
+        focus: true
+      - shell_command:
+          - cd ~/Documents/Notes/Projects/example-project
+          - nvim To\ Do.md
+      - shell_command:
+          - cd ~/Code/example-project
+  - window_name: nvim
+    layout: main-vertical
+    options:
+      main-pane-width: 100%
+    panes:
+      - shell_command:
+          - cd ~/Code/example-project/
+          - nvim +Startify +NERDTree
+        focus: true
+
+

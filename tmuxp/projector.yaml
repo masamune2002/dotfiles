@@ -1,0 +1,29 @@
+session_name: Projector
+start_directory: ~/Code/projector/
+
+windows:
+  - window_name: projector
+    layout: main-vertical
+    options:
+      main-pane-width: 50%
+    panes:
+      - shell_command:
+          - cd ~/Code/projector/
+          - ./docker/claude-docker.sh
+        focus: true
+      - shell_command:
+          - cd ~/Documents/Notes/Projects/Projector
+          - nvim To\ Do.md
+      - shell_command:
+          - cd ~/Code/projector
+  - window_name: nvim
+    layout: main-vertical
+    options:
+      main-pane-width: 100%
+    panes:
+      - shell_command:
+          - cd ~/Code/projector/
+          - nvim +Startify +NERDTree
+        focus: true
+
+

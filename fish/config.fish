@@ -1,5 +1,7 @@
 fnm env --use-on-cd --shell fish | source
 
+fish_add_path ~/.local/bin
+
 function fish_prompt
     set -l exit_code $status
     set -l modules "venv,cwd,git"

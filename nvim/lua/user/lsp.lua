@@ -1,5 +1,4 @@
 local cmp = require('cmp')
-local lspconfig = require('lspconfig')
 local luasnip = require('luasnip')
 
 require("luasnip.loaders.from_vscode").lazy_load()
@@ -52,23 +51,33 @@ end
 
 local capabilities = require('cmp_nvim_lsp').default_capabilities()
 
-lspconfig['lua_ls'].setup { on_attach = on_attach , capabilities = capabilities }
-lspconfig['terraformls'].setup { on_attach = on_attach , capabilities = capabilities }
-lspconfig['ast_grep'].setup { on_attach = on_attach , capabilities = capabilities }
-lspconfig['bashls'].setup { on_attach = on_attach , capabilities = capabilities }
-lspconfig['cssls'].setup { on_attach = on_attach , capabilities = capabilities }
-lspconfig['dockerls'].setup { on_attach = on_attach , capabilities = capabilities }
-lspconfig['graphql'].setup { on_attach = on_attach , capabilities = capabilities }
-lspconfig['jsonls'].setup { on_attach = on_attach , capabilities = capabilities }
-lspconfig['lua_ls'].setup { on_attach = on_attach , capabilities = capabilities }
-lspconfig['html'].setup { on_attach = on_attach , capabilities = capabilities }
-lspconfig['gdscript'].setup { on_attach = on_attach , capabilities = capabilities }
+local servers = {
+  'terraformls',
+  'ast_grep',
+  'bashls',
+  'cssls',
+  'dockerls',
+  'graphql',
+  'jsonls',
+  'lua_ls',
+  'html',
+  'gdscript',
+}
 
-lspconfig['ts_ls'].setup {
+for _, server in ipairs(servers) do
+  vim.lsp.config(server, {
+    on_attach = on_attach,
+    capabilities = capabilities,
+  })
+end
+
+vim.lsp.config('ts_ls', {
   on_attach = on_attach,
   capabilities = capabilities,
-  filetypes = { 'javascript', 'javascriptreact', 'typescript', 'typescriptreact' }
-}
+  filetypes = { 'javascript', 'javascriptreact', 'typescript', 'typescriptreact' },
+})
+
+vim.lsp.enable(vim.list_extend(servers, { 'ts_ls' }))
 
 vim.diagnostic.config({
   virtual_text = false
