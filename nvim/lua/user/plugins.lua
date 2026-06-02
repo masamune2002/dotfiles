@@ -1,44 +1,16 @@
-local fn = vim.fn
+ -- Bootstrap lazy.nvim
+  local lazypath = vim.fn.stdpath('data') .. '/lazy/lazy.nvim'
+  if not vim.uv.fs_stat(lazypath) then
+    vim.fn.system({
+      'git', 'clone', '--filter=blob:none',
+      'https://github.com/folke/lazy.nvim.git',
+      '--branch=stable',
+      lazypath,
+    })
+  end
+  vim.opt.rtp:prepend(lazypath)
 
--- Automatically install packer
-local install_path = fn.stdpath 'data' .. "/site/pack/packer/start/packer.nvim"
-if fn.empty(fn.glob(install_path)) > 0 then
-  PACKER_BOOTSTRAP = fn.system {
-    'git',
-    'clone',
-    '--depth',
-    '1',
-    'https://github.com/wbthomason/packer.nvim',
-    install_path,
-  }
-  print 'Installing packer close and reopen Neovim...'
-  vim.cmd [[packadd packer.nvim]] end -- Autocommand that reloads neovim whenever you save the plugins.lua file
-vim.cmd [[
-  augroup packer_user_config
-    autocmd!
-    autocmd BufWritePost plugins.lua source <afile> | PackerSync
-  augroup end
-]]
-
--- Use a protected call so we don't error out on first use
-local status_ok, packer = pcall(require, 'packer')
-if not status_ok then
-  return
-end
-
--- Have packer use a popup window
-packer.init {
-  display = {
-    open_fn = function()
-      return require('packer.util').float { border = 'rounded' }
-    end,
-  },
-}
-
--- Install plugins
-return packer.startup(function(use)
-  use {
-    'wbthomason/packer.nvim',                   -- Have packer manage itself
+  require('lazy').setup({
     'christoomey/vim-system-copy',              -- copy from vim to outside vim
     'mbbill/undotree',
     'mhartington/formatter.nvim',               -- text formatting
@@ -47,15 +19,15 @@ return packer.startup(function(use)
     'nvim-lua/popup.nvim',                      -- An implementation of the Popup API from vim in Neovim
     'pangloss/vim-javascript',                  -- javascript language server and utilities
     'ryanoasis/vim-devicons',
-    'scrooloose/nerdtree',                      --file explorer
+    'scrooloose/nerdtree',                      -- file explorer
     'tpope/vim-commentary',                     -- commenting
     'tpope/vim-fugitive',                       -- git support
     'tpope/vim-surround',                       -- surround stuff with quotes, brackets, etc.
     'akinsho/toggleterm.nvim',                  -- Press a key to open a terminal in a new buffer
     'natecraddock/sessions.nvim',               -- Preserve sessions across VIM usage
     'epwalsh/obsidian.nvim',                    -- Integration with Obsidian for notes
-    'arthurxavierx/vim-caser',                  -- Use a hotkey to change the case of a word
-    'supercollider/scvim',                      -- Live coding music generatinon in VIM
+    'arthurxavierx/vim-caser',                  -- Use a hotkey to chang the case of a word
+    'supercollider/scvim',                      -- Live coding music generation in VIM
     'tidalcycles/vim-tidal',                    -- Live coding in VIM
     'szymonwilczek/vim-be-better',
     'hrsh7th/nvim-cmp',
@@ -65,86 +37,98 @@ return packer.startup(function(use)
     'rafamadriz/friendly-snippets',
     'williamboman/mason.nvim',
     'williamboman/mason-lspconfig.nvim',
-    'neovim/nvim-lspconfig',
-    -- Telescope
+    'neovim/nvim-lspconfig',                     -- Telescope
     'nvim-telescope/telescope.nvim',
-    'nvim-telescope/telescope-media-files.nvim'
-  }
+    'nvim-telescope/telescope-media-files.nvim',
+    "tris203/precognition.nvim",
+    "chrisgrieser/nvim-spider",
+    {
+      'mikavilpas/yazi.nvim',
+      event = 'VeryLazy',
+      dependencies = { 'nvim-lua/plenary.nvim' },
+      keys = {
+        { '<leader>-', '<cmd>Yazi<cr>', mode = { 'n', 'v' }, desc = 'Open yazi at the current file' },
+        { '<leader>cw', '<cmd>Yazi cwd<cr>', desc = 'Open yazi in working directory' },
+        { '<c-up>', '<cmd>Yazi toggle<cr>', desc = 'Resume last yazi session' },
+      },
+      opts = {
+        open_for_directories = false,
+        keymaps = {
+          show_help = '<f1>',
+        },
+      },
+    },
 
-  use {
-    'nvim-treesitter/nvim-treesitter',
-    run = function()
-      require('nvim-treesitter.install').update({ with_sync = true })()
-    end,
-  }
+    {
+      'nvim-treesitter/nvim-treesitter',
+      build = ':TSUpdate',
+    },
 
-  use({
-    'MeanderingProgrammer/render-markdown.nvim',
-    after = { 'nvim-treesitter' },
-    requires = { 'nvim-mini/mini.nvim', opt = true },            -- if you use the mini.nvim suite
-    -- requires = { 'nvim-mini/mini.icons', opt = true },        -- if you use standalone mini plugins
-    -- requires = { 'nvim-tree/nvim-web-devicons', opt = true }, -- if you prefer nvim-web-devicons
-    config = function()
-        require('render-markdown').setup(
-          {
-            completions = {
-              lsp = {
-                enabled = true
-              }
+    {
+      'gaoDean/autolist.nvim',
+      ft = { 'markdown', 'text', 'tex', 'plaintex', 'norg' },
+      config = function()
+        local autolist = require('autolist')
+        autolist.setup()
+        local keymap = vim.keymap.set
+        keymap("n", "<leader>cn", autolist.cycle_next_dr, { expr = true, buffer = true })
+        keymap("n", "<leader>cp", autolist.cycle_prev_dr, { expr = true, buffer = true })
+      end,
+    },
+
+    {
+      'MeanderingProgrammer/render-markdown.nvim',
+      dependencies = { 'nvim-treesitter/nvim-treesitter' },
+      config = function()
+        require('render-markdown').setup({
+          completions = {
+            lsp = {
+              enabled = true,
             },
-            win_options = {
-              conceallevel = {
-                rendered = 2
-              }
+          },
+          win_options = {
+            conceallevel = {
+              rendered = 2,
             },
-            bullet = {
-              right_pad = 1
-            },
-            checkbox = {
-              right_pad = 5
-            },
-          }
-        )
-    end,
+          },
+          bullet = {
+            right_pad = 1,
+          },
+          checkbox = {
+            right_pad = 5,
+          },
+        })
+      end,
+    },
+
+    {
+      'https://git.sr.ht/~whynothugo/lsp_lines.nvim',
+      config = function()
+        require('lsp_lines').setup()
+      end,
+    },
+
+    {
+      'ThePrimeagen/harpoon',
+      branch = 'harpoon2',
+    },
+
+    {
+      'lewis6991/gitsigns.nvim',
+      config = function()
+        require('gitsigns').setup()
+      end,
+    },
+
+    {
+      'sindrets/diffview.nvim',
+      cmd = { 'DiffviewOpen', 'DiffviewFileHistory', 'DiffviewClose' },
+      opts = {},
+    },
+
+    -- Themes
+    'navarasu/onedark.nvim',
+    -- 'bluz71/vim-moonfly-colors.nvim',
+    -- 'morhetz/gruvbox',
   })
 
-  use({
-    'gaoDean/autolist.nvim',
-    ft = { 'markdown', 'text', 'tex', 'plaintex', 'norg' },
-  })
-
-
-  use ({
-    'https://git.sr.ht/~whynothugo/lsp_lines.nvim',
-    config = function()
-      require('lsp_lines').setup()
-    end
-  })
-
-  use {
-    "ThePrimeagen/harpoon",
-    branch = "harpoon2",
-  }
-
-  use {
-  'lewis6991/gitsigns.nvim',
-    config = function()
-      require('gitsigns').setup()
-    end
-  }
-
-  -- Themes
-  use 'navarasu/onedark.nvim'
---use {'navarasu/onedark.nvim', config = function() vim.cmd.colorscheme("onedark") end }
---use ('bluz71/vim-moonfly-colors', { run = 'moonfly' })
---vim.cmd.colorscheme("moonfly")
---use {'bluz71/vim-moonfly-colors.nvim', config = function() vim.cmd.colorscheme("moonfly") end }
---use {'morhetz/gruvbox', config = function() vim.cmd.colorscheme("gruvbox") end }
-
-
-    -- Automatically set up your configuration after cloning packer.nvim
-  -- Put this at the end after all plugins
-  if PACKER_BOOTSTRAP then
-    require('packer').sync()
-  end
-end)
