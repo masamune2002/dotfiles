@@ -1,0 +1,27 @@
+session_name: Y2live
+start_directory: ~/Code/y2live/
+
+windows:
+  - window_name: work
+    layout: main-vertical
+    options:
+      main-pane-width: 50%
+    panes:
+      - shell_command:
+          - cd ~/Code/y2live/
+          - PROJECTOR_IMAGE=projector-y2live PROJECTOR_DANGEROUSLY_SKIP_PERMISSIONS=1 ~/Code/projector/docker/claude-docker.sh
+        focus: true
+      - shell_command:
+          - cd ~/Documents/Notes/Projects/y2live
+          - nvim To\ Do.md
+      - shell_command:
+          - cd ~/Code/y2live
+  - window_name: nvim
+    layout: main-vertical
+    options:
+      main-pane-width: 100%
+    panes:
+      - shell_command:
+          - cd ~/Code/y2live/
+          - nvim +Startify +NERDTree
+        focus: true

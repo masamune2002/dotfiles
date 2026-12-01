@@ -1,0 +1,18 @@
+# Projector configuration
+multiplexer=zellij
+
+# Base directory for new projects
+projects_dir=~/Code
+
+# Notes directory template — <project> is replaced with the project slug
+notes_dir=~/Documents/Notes/Projects/<project>
+
+# Base Docker image names (FROM line in overlay Dockerfiles)
+claude_base_image=claude-code
+opencode_base_image=opencode
+
+# tmuxp profiles directory
+profiles_dir=~/.tmuxp
+
+ollama_host=moya.local:11434
+docker_host=ssh://stream@moya.local

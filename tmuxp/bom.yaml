@@ -1,0 +1,27 @@
+session_name: Vault BOM Export Plugin
+start_directory: ~/Code/spike/vault-bom-export-plugin/
+
+windows:
+  - window_name: work
+    layout: main-vertical
+    options:
+      main-pane-width: 50%
+    panes:
+      - shell_command:
+          - cd ~/Code/spike/vault-bom-export-plugin/
+          - PROJECTOR_IMAGE=projector-bom PROJECTOR_DANGEROUSLY_SKIP_PERMISSIONS=1 ~/Code/projector/docker/claude-docker.sh
+        focus: true
+      - shell_command:
+          - cd ~/Documents/Notes/Projects/bom
+          - nvim To\ Do.md
+      - shell_command:
+          - cd ~/Code/spike/vault-bom-export-plugin
+  - window_name: nvim
+    layout: main-vertical
+    options:
+      main-pane-width: 100%
+    panes:
+      - shell_command:
+          - cd ~/Code/spike/vault-bom-export-plugin/
+          - nvim +Startify +NERDTree
+        focus: true

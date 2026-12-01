@@ -17,4 +17,21 @@ require("obsidian").setup({
     -- Optional, if you want to automatically insert a template from your template directory like 'daily.md'
     template = nil
   },
+  new_notes_location = "notes_subdir",
+  notes_subdir = ".",
+  templates = {
+    folder = "Templates",
+    date_format = "%Y-%m-%d",
+    time_format = "%H:%M",
+  },
+  note_id_func = function(title)
+    if title ~= nil then
+      return title
+    end
+    return tostring(os.time())
+  end,
+  ui = {
+    enable = false
+  },
+  mappings = {}
 })

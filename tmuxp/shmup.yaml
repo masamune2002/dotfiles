@@ -1,0 +1,27 @@
+session_name: Shmup
+start_directory: ~/Code/shmup/
+
+windows:
+  - window_name: work
+    layout: main-vertical
+    options:
+      main-pane-width: 50%
+    panes:
+      - shell_command:
+          - cd ~/Code/shmup/
+          - PROJECTOR_IMAGE=projector-shmup SHELLEY_PORT=8143 ~/Code/projector/docker/shelley-docker.sh
+        focus: true
+      - shell_command:
+          - cd ~/Documents/Notes/Projects/shmup
+          - nvim To\ Do.md
+      - shell_command:
+          - cd ~/Code/shmup
+  - window_name: nvim
+    layout: main-vertical
+    options:
+      main-pane-width: 100%
+    panes:
+      - shell_command:
+          - cd ~/Code/shmup/
+          - nvim +Startify +NERDTree
+        focus: true

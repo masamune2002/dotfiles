@@ -276,3 +276,7 @@ dp or :diffpu[t] - put difference (to other buffer)
 :diffthis - make current window part of diff
 :dif[fupdate] - update differences
 :diffo[ff] - switch off diff mode for current window
+
+# Spellcheck
+z= - Show spelling suggestions
+zg - Add word to dictionary

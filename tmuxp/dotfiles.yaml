@@ -1,5 +1,5 @@
-session_name: dotfiles
-start_directory: ~/Code/dotfiles
+session_name: Dotfiles
+start_directory: ~/Code/dotfiles/
 
 windows:
   - window_name: work
@@ -8,12 +8,20 @@ windows:
       main-pane-width: 50%
     panes:
       - shell_command:
-          - cd ~/Code/dotfiles
-          - ~/Code/llm/opencode-docker.sh
+          - cd ~/Code/dotfiles/
+          - PROJECTOR_IMAGE=projector-dotfiles ~/Code/projector/docker/claude-docker.sh
         focus: true
       - shell_command:
           - cd ~/Documents/Notes/Projects/Software/dotfiles
           - nvim To\ Do.md
       - shell_command:
           - cd ~/Code/dotfiles
-
+  - window_name: nvim
+    layout: main-vertical
+    options:
+      main-pane-width: 100%
+    panes:
+      - shell_command:
+          - cd ~/Code/dotfiles/
+          - nvim +Startify +NERDTree
+        focus: true

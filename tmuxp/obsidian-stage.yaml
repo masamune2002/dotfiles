@@ -1,0 +1,27 @@
+session_name: Obsidian Stage
+start_directory: ~/Code/obsidian-staging-vault/
+
+windows:
+  - window_name: work
+    layout: main-vertical
+    options:
+      main-pane-width: 50%
+    panes:
+      - shell_command:
+          - cd ~/Code/obsidian-staging-vault/
+          - PROJECTOR_DANGEROUSLY_SKIP_PERMISSIONS=1 ~/Code/projector/docker/claude-docker.sh
+        focus: true
+      - shell_command:
+          - cd ~/Documents/Notes/Projects/obsidian-stage
+          - nvim To\ Do.md
+      - shell_command:
+          - cd ~/Code/obsidian-staging-vault
+  - window_name: nvim
+    layout: main-vertical
+    options:
+      main-pane-width: 100%
+    panes:
+      - shell_command:
+          - cd ~/Code/obsidian-staging-vault/
+          - nvim +Startify +NERDTree
+        focus: true

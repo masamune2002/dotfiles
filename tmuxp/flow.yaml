@@ -1,5 +1,5 @@
-session_name: spike
-start_directory: ~/Code/spike/flow
+session_name: Flow
+start_directory: ~/Code/spike/flow/
 
 windows:
   - window_name: work
@@ -8,30 +8,20 @@ windows:
       main-pane-width: 50%
     panes:
       - shell_command:
-          - cd ~/Code/spike/flow
-          - ~/Code/llm/claude-docker.sh
+          - cd ~/Code/spike/flow/
+          - PROJECTOR_IMAGE=projector-flow PROJECTOR_PORTS='3000:3000 4000:4000 5173:5173 8000:8000' PROJECTOR_PGDATA='~/docker/postgresql' PROJECTOR_DANGEROUSLY_SKIP_PERMISSIONS=1 ~/Code/projector/docker/claude-docker.sh
         focus: true
       - shell_command:
-          - cd ~/Documents/Notes/Work/Spike\ Electric/Tasks
-          - nvim .
+          - cd ~/Documents/Notes/Work/Spike\ Electric/
+          - nvim To\ Do.md
       - shell_command:
           - cd ~/Code/spike/flow
-
-  - window_name: logs
-    start_directory: ~/Code/spike/flow
+  - window_name: nvim
     layout: main-vertical
     options:
-      main-pane-width: 60%
-    shell_command_before:
-      - set -x COMPOSE_PROJECT ~/Code/spike/flow
+      main-pane-width: 100%
     panes:
       - shell_command:
-          - docker compose logs -f --tail=200 api
-      - shell_command:
-          - docker compose logs -f --tail=200 db
-      - shell_command:
-          - docker compose logs -f --tail=200 frontend
-      - shell_command:
-          - docker compose logs -f --tail=200 realtime
-      - shell_command:
-          - docker compose logs -f --tail=200 migrations
+          - cd ~/Code/spike/flow/
+          - nvim +Startify +NERDTree
+        focus: true

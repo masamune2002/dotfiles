@@ -15,4 +15,8 @@ fzf
 docker
 postgresql
 bat
+btop
+ripgrep
+tree-sitter
+fd
 

@@ -1,5 +1,5 @@
-session_name: Auto MV
-start_directory: ~/Code/auto-mv
+session_name: AutoMV
+start_directory: ~/Code/auto-mv/
 
 windows:
   - window_name: work
@@ -8,12 +8,20 @@ windows:
       main-pane-width: 50%
     panes:
       - shell_command:
-          - cd ~/Code/auto-mv
-          - ~/Code/llm/claude-docker.sh
+          - cd ~/Code/auto-mv/
+          - PROJECTOR_IMAGE=projector-auto-mv PROJECTOR_DANGEROUSLY_SKIP_PERMISSIONS=1 ~/Code/projector/docker/claude-docker.sh
         focus: true
       - shell_command:
-          - cd ~/Documents/Notes/Projects/Software/AutoMv/To Do.md
-          - nvim .
+          - cd ~/Documents/Notes/Projects/auto-mv
+          - nvim To\ Do.md
       - shell_command:
           - cd ~/Code/auto-mv
-
+  - window_name: nvim
+    layout: main-vertical
+    options:
+      main-pane-width: 100%
+    panes:
+      - shell_command:
+          - cd ~/Code/auto-mv/
+          - nvim +Startify +NERDTree
+        focus: true

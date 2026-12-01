@@ -30,3 +30,10 @@ vim.opt.listchars = 'tab:> ,lead:·,trail:·' -- Show whitespace in :list
 vim.opt.list = true                         -- Turn list mode on
 vim.opt.conceallevel = 1
 
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "markdown",
+  callback = function()
+    vim.opt_local.spell = true
+    vim.opt_local.spelllang = { "en_us" }
+  end,
+})

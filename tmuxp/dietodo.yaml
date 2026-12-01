@@ -1,0 +1,27 @@
+session_name: DieToDo
+start_directory: ~/Code/dietodo/
+
+windows:
+  - window_name: work
+    layout: main-vertical
+    options:
+      main-pane-width: 50%
+    panes:
+      - shell_command:
+          - cd ~/Code/dietodo/
+          - PROJECTOR_IMAGE=projector-dietodo PROJECTOR_PORTS='3000:3000 8080:8080' PROJECTOR_DANGEROUSLY_SKIP_PERMISSIONS=1 PROJECTOR_DOCKER_HOST='ssh://stream@moya.local' PROJECTOR_REMOTE_PROJECT='~/Code/dietodo' ~/Code/projector/docker/claude-docker.sh
+        focus: true
+      - shell_command:
+          - cd ~/Documents/Notes/Projects/dietodo
+          - nvim To\ Do.md
+      - shell_command:
+          - cd ~/Code/dietodo
+  - window_name: nvim
+    layout: main-vertical
+    options:
+      main-pane-width: 100%
+    panes:
+      - shell_command:
+          - cd ~/Code/dietodo/
+          - nvim +Startify +NERDTree
+        focus: true

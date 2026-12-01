@@ -75,6 +75,11 @@ vim.lsp.config('ts_ls', {
   on_attach = on_attach,
   capabilities = capabilities,
   filetypes = { 'javascript', 'javascriptreact', 'typescript', 'typescriptreact' },
+  init_options = {
+    tsserver = {
+      path = "/opt/homebrew/lib/node_modules/typescript/lib/tsserver.js",
+    },
+  },
 })
 
 vim.lsp.enable(vim.list_extend(servers, { 'ts_ls' }))

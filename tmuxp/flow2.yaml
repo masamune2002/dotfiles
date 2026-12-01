@@ -1,0 +1,27 @@
+session_name: Flow2
+start_directory: ~/Code/spike/flow2/
+
+windows:
+  - window_name: work
+    layout: main-vertical
+    options:
+      main-pane-width: 50%
+    panes:
+      - shell_command:
+          - cd ~/Code/spike/flow2/
+          - PROJECTOR_IMAGE=projector-flow2 PROJECTOR_PORTS='3000:3000 8080:8080 4000:4000' PROJECTOR_DANGEROUSLY_SKIP_PERMISSIONS=1 ~/Code/projector/docker/claude-docker.sh
+        focus: true
+      - shell_command:
+          - cd ~/Documents/Notes/Projects/flow2
+          - nvim To\ Do.md
+      - shell_command:
+          - cd ~/Code/spike/flow2
+  - window_name: nvim
+    layout: main-vertical
+    options:
+      main-pane-width: 100%
+    panes:
+      - shell_command:
+          - cd ~/Code/spike/flow2/
+          - nvim +Startify +NERDTree
+        focus: true

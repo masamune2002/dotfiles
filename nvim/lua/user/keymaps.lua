@@ -106,7 +106,7 @@ keymap("n", "<leader>ali", "i- [ ] <ESC>", opts)
 -- Insert (i)
 keymap("n", "<leader>ili", "i- [ ] ", opts)
 
--- Notes/Reminders (n)
+-- Notes/Reminders (r)
 keymap('n', '<leader>ro', '<cmd>:ObsidianNew<CR>', opts)
 keymap('n', '<leader>rw', function() require("user.plugins.workflows").pick() end, { desc = "Run workflow on note" })
 keymap('n', '<leader>rf', function()
@@ -118,6 +118,26 @@ keymap('n', '<leader>rf', function()
   end
 end, opts)
 
+keymap('n', '<leader>n', ':NERDTreeToggle<CR>', opts) -- Undotree toggle
+
+keymap('n', '<leader>n', function()
+  local nerdtree_open = false
+  for _, win in ipairs(vim.api.nvim_list_wins()) do
+    local buf = vim.api.nvim_win_get_buf(win)
+    local ft = vim.api.nvim_get_option_value('filetype', { buf = buf })
+    if ft == 'nerdtree' then
+      nerdtree_open = true
+      break
+    end
+  end
+
+  if nerdtree_open then
+    vim.cmd('NERDTreeClose')
+  else
+    vim.cmd('NERDTreeFind')
+  end
+end, { silent = true })
+
 -- Open (o)
 keymap('n', '<leader>oc', '<cmd>:sp ~/.config/nvim/cheat-sheet.md<CR>', opts)
 keymap('n', '<leader>os', '<cmd>:Startify<CR>', opts)
@@ -125,11 +145,11 @@ keymap('n', '<leader>ok', '<cmd>:sp ~/.config/nvim/user/keymaps.lua<CR>', opts)
 keymap('n', '<leader>ov', '<cmd>:sp ~/.config/nvim/<CR>', opts)
 
 -- Paste (p)
-keymap({ 'n', 'v' }, '<leader>P', '"+p', opts) -- Paste from system clipboard
-keymap({ 'n', 'v' }, '<leader>P', '0o<ESC>p', opts) -- Packer Install
+keymap({ 'n', 'v' }, '<leader>p', '"+p', opts) -- Paste from system clipboard
+keymap({ 'n', 'v' }, '<leader>P', '0o<ESC>p', opts) -- Paste at beginning of line
 
 -- Undotree (u)
-keymap('n', '<leader>u', ':UndotreeToggle<CR> ', opts) keymap('n', '<leader>n', ':NERDTreeToggle<CR>', opts) -- Undotree toggle
+keymap('n', '<leader>u', ':UndotreeToggle<CR> ', opts)
 
 -- ToggleTerm (y)
 keymap('n', '<leader>y', ':ToggleTerm<CR>', opts) -- Toggle terminal
