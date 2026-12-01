@@ -31,7 +31,6 @@ require('mason-lspconfig').setup({
     'eslint', -- JavaScript
     'jsonls', -- JSON
     'lua_ls', --LUA
-    'jedi_language_server', -- Python
     'html', -- HTML
     'terraformls', --Terraform
     'ts_ls'

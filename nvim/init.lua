@@ -5,7 +5,7 @@ require 'user.colors'
 require 'user.claude'
 require 'user.plugins.nerdtree'.setup()
 require 'user.plugins.telescope'
-require 'user.plugins.obsidian'
+--require 'user.plugins.obsidian'
 require 'user.plugins.workflows'
 require 'user.plugins.harpoon'
 require 'user.plugins.toggleterm'

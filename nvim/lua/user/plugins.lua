@@ -25,7 +25,7 @@
     'tpope/vim-surround',                       -- surround stuff with quotes, brackets, etc.
     'akinsho/toggleterm.nvim',                  -- Press a key to open a terminal in a new buffer
     'natecraddock/sessions.nvim',               -- Preserve sessions across VIM usage
-    'epwalsh/obsidian.nvim',                    -- Integration with Obsidian for notes
+--    'epwalsh/obsidian.nvim',                    -- Integration with Obsidian for notes
     'arthurxavierx/vim-caser',                  -- Use a hotkey to chang the case of a word
     'supercollider/scvim',                      -- Live coding music generation in VIM
     'tidalcycles/vim-tidal',                    -- Live coding in VIM
